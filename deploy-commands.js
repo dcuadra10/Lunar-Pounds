@@ -6,18 +6,18 @@ require('dotenv').config();
 const commands = [
   new SlashCommandBuilder()
     .setName('balance')
-    .setDescription('Check your Sovereign Pounds balance and inventory'),
+    .setDescription('Check your Lunar Pounds balance and inventory'),
 
   new SlashCommandBuilder()
     .setName('shop')
-    .setDescription('View the shop to exchange Sovereign Pounds for resources'),
+    .setDescription('View the shop to exchange Lunar Pounds for resources'),
   new SlashCommandBuilder()
     .setName('help')
     .setDescription('Shows how to earn currency and lists all commands'),
 
   new SlashCommandBuilder()
     .setName('daily')
-    .setDescription('Claim your daily Sovereign Pounds reward!'),
+    .setDescription('Claim your daily Lunar Pounds reward!'),
 
   new SlashCommandBuilder()
     .setName('stats')
@@ -30,7 +30,7 @@ const commands = [
 
   new SlashCommandBuilder()
     .setName('leaderboard')
-    .setDescription('Shows the top users with the most Sovereign Pounds'),
+    .setDescription('Shows the top users with the most Lunar Pounds'),
 
   new SlashCommandBuilder()
     .setName('pool')
@@ -38,27 +38,27 @@ const commands = [
 
   new SlashCommandBuilder()
     .setName('give')
-    .setDescription('Admin: Give Sovereign Pounds to a user from the server pool.')
+    .setDescription('Admin: Give Lunar Pounds to a user from the server pool.')
     .addUserOption(option =>
       option.setName('user')
         .setDescription('The user to give currency to.')
         .setRequired(true))
     .addNumberOption(option =>
       option.setName('amount')
-        .setDescription('The amount of Sovereign Pounds to give.')
+        .setDescription('The amount of Lunar Pounds to give.')
         .setRequired(true)
         .setMinValue(0.01)),
 
   new SlashCommandBuilder()
     .setName('take')
-    .setDescription('Admin: Take Sovereign Pounds from a user.')
+    .setDescription('Admin: Take Lunar Pounds from a user.')
     .addUserOption(option =>
       option.setName('user')
         .setDescription('The user to take currency from.')
         .setRequired(true))
     .addNumberOption(option =>
       option.setName('amount')
-        .setDescription('The amount of Sovereign Pounds to take.')
+        .setDescription('The amount of Lunar Pounds to take.')
         .setRequired(true)
         .setMinValue(0.01)),
 
@@ -71,7 +71,7 @@ const commands = [
         .setRequired(true))
     .addNumberOption(option =>
       option.setName('total_prize')
-        .setDescription('Total amount of Sovereign Pounds to be distributed among winners')
+        .setDescription('Total amount of Lunar Pounds to be distributed among winners')
         .setRequired(true)
         .setMinValue(1))
     .addIntegerOption(option =>
@@ -82,7 +82,7 @@ const commands = [
         .setMaxValue(10))
     .addNumberOption(option =>
       option.setName('entry_cost')
-        .setDescription('Cost in Sovereign Pounds to participate (default: 10)')
+        .setDescription('Cost in Lunar Pounds to participate (default: 10)')
         .setRequired(false)
         .setMinValue(1))
     .addRoleOption(option =>

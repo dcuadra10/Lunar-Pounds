@@ -301,8 +301,8 @@ client.on('guildMemberAdd', async member => {
         const ticketerChannelId = '1413983349969780787';
         
         const welcomeEmbed = new EmbedBuilder()
-          .setTitle('✨ Welcome To The Sovereign Empire ✨')
-          .setDescription(`<@${member.id}> has entered the Project!!!⠀⠀\n\n📜 Check out <#${informationChannelId}> or <#${usefulLinksChannelId}> to get to know the project more.\n\n🔐 Head to <#${verificationChannelId}> to unlock the server.\n\n💬 Need help or have questions? Reach out to the staff in <#${ticketerChannelId}> -Remember to create your ticket with the staff.`)
+          .setTitle('✨Welcome to Project Lunar✨')
+          .setDescription(`<@${member.id}> Has joined the Project 🔥\n\n▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬\n\n➥ 📜\n\n Please make sure to read the rules in <#1406648782556364931>\n\n➥ 📕\n\nLearn more about the project in ⁠<#1414889560600743986>.\n\n➥ 🎟️\n\n Open a ticket if you have questions or to verify in ⁠<#1429815818165944330>🪐.`)
           .setColor('Gold')
           .setTimestamp()
           .setThumbnail(member.user.displayAvatarURL({ dynamic: true }));
@@ -349,7 +349,7 @@ client.on('guildMemberAdd', async member => {
         [inviterId, member.id]
       );
       
-      logActivity('💌 Invite Reward', `<@${inviterId}> received **20** Sovereign Pounds for inviting ${member.user.tag}.`, 'Green');
+      logActivity('💌 Invite Reward', `<@${inviterId}> received **20** Lunar Pounds for inviting ${member.user.tag}.`, 'Green');
     } else {
       // Member was already invited before, no reward
       console.log(`Member ${member.user.tag} (${member.id}) was already invited by ${inviterId} before. No duplicate reward.`);
@@ -378,7 +378,7 @@ client.on('messageCreate', async message => {
       const totalReward = rewardsToGive * 5;
       await db.query('UPDATE users SET balance = balance + $1 WHERE id = $2', [totalReward, message.author.id]);
       await db.query('UPDATE message_counts SET rewarded_messages = rewarded_messages + $1 WHERE user_id = $2', [rewardsToGive * 100, message.author.id]);
-      logActivity('💬 Message Reward', `<@${message.author.id}> received **${totalReward}** Sovereign Pounds for sending ${rewardsToGive * 100} messages.`, 'Green');
+      logActivity('💬 Message Reward', `<@${message.author.id}> received **${totalReward}** Lunar Pounds for sending ${rewardsToGive * 100} messages.`, 'Green');
   }
 });
 
@@ -409,7 +409,7 @@ client.on('voiceStateUpdate', async (oldState, newState) => {
           const totalReward = rewardsToGive * 5;
           await db.query('UPDATE users SET balance = balance + $1 WHERE id = $2', [totalReward, member.id]);
           await db.query('UPDATE voice_times SET rewarded_minutes = rewarded_minutes + $1 WHERE user_id = $2', [rewardsToGive * 60, member.id]);
-          logActivity('🎤 Voice Chat Reward', `<@${member.id}> received **${totalReward}** Sovereign Pounds for spending ${rewardsToGive * 60} minutes in voice chat.`, 'Green');
+          logActivity('🎤 Voice Chat Reward', `<@${member.id}> received **${totalReward}** Lunar Pounds for spending ${rewardsToGive * 60} minutes in voice chat.`, 'Green');
         }
       }
     }
@@ -440,7 +440,7 @@ client.on('guildMemberUpdate', async (oldMember, newMember) => {
         await db.query('UPDATE users SET balance = balance + $1 WHERE id = $2', [reward, newMember.id]);
         await db.query('INSERT INTO boosts (user_id, boosts) VALUES ($1, $2) ON CONFLICT (user_id) DO UPDATE SET boosts = boosts.boosts + $2', [newMember.id, newBoosts]);
         await db.query('INSERT INTO server_stats (id, rewarded_boosts) VALUES ($1, $2) ON CONFLICT (id) DO UPDATE SET rewarded_boosts = $2', [guild.id, currentBoosts]);
-        logActivity('🚀 Server Boost Reward', `<@${newMember.id}> received **${reward}** Sovereign Pounds for **${newBoosts}** new boost(s).`, 'Gold');
+        logActivity('🚀 Server Boost Reward', `<@${newMember.id}> received **${reward}** Lunar Pounds for **${newBoosts}** new boost(s).`, 'Gold');
       }
       return;
     }
@@ -458,7 +458,7 @@ client.on('guildMemberUpdate', async (oldMember, newMember) => {
         // Update the total rewarded boosts for the server
         await db.query('INSERT INTO server_stats (id, rewarded_boosts) VALUES ($1, $2) ON CONFLICT (id) DO UPDATE SET rewarded_boosts = $2', [guild.id, currentBoosts]);
         
-        logActivity('🚀 Server Boost Reward', `<@${newMember.id}> received **${reward}** Sovereign Pounds for **${newBoosts}** new boost(s).`, 'Gold');
+        logActivity('🚀 Server Boost Reward', `<@${newMember.id}> received **${reward}** Lunar Pounds for **${newBoosts}** new boost(s).`, 'Gold');
       }
   }
 });
@@ -513,7 +513,7 @@ client.on('interactionCreate', async interaction => {
       const embed = new EmbedBuilder()
         .setTitle(`📊 Balance of ${interaction.user.username}`)
         .addFields(
-          { name: '💰 Sovereign Pounds', value: `**${(row?.balance || 0).toLocaleString('en-US')}**`, inline: true },
+          { name: '💰 Lunar Pounds', value: `**${(row?.balance || 0).toLocaleString('en-US')}**`, inline: true },
           { name: '🪙 Gold', value: `${(row?.gold || 0).toLocaleString('en-US')}`, inline: true },
           { name: '🪵 Wood', value: `${(row?.wood || 0).toLocaleString('en-US')}`, inline: true },
           { name: '🌽 Food', value: `${(row?.food || 0).toLocaleString('en-US')}`, inline: true },
@@ -524,8 +524,8 @@ client.on('interactionCreate', async interaction => {
     } else if (commandName === 'shop') {
       try {
         const embed = new EmbedBuilder()
-          .setTitle('🛍️ Sovereign Shop')
-          .setDescription('Click a button below to purchase resources with your Sovereign Pounds.\n\n- **🪙 Gold:** 10 HP for 50,000\n- **🪵 Wood:** 10 HP for 150,000\n- **🌽 Food:** 10 HP for 150,000\n- **🪨 Stone:** 10 HP for 112,000');
+          .setTitle('🛍️ Lunar Shop')
+          .setDescription('Click a button below to purchase resources with your Lunar Pounds.\n\n- **🪙 Gold:** 10 HP for 50,000\n- **🪵 Wood:** 10 HP for 150,000\n- **🌽 Food:** 10 HP for 150,000\n- **🪨 Stone:** 10 HP for 112,000');
 
         const goldButton = new ButtonBuilder()
           .setCustomId('buy_gold')
@@ -563,11 +563,11 @@ client.on('interactionCreate', async interaction => {
     } else if (commandName === 'help') {
       await interaction.deferReply();
       const helpEmbed = new EmbedBuilder()
-        .setTitle('❓ Sovereign Pounds Help')
+        .setTitle('❓ Lunar Pounds Help')
         .setColor('Green')
         .addFields(
           {
-            name: '💸 How to Earn Sovereign Pounds',
+            name: '💸 How to Earn Lunar Pounds',
             value: '- **Invites**: Earn **20** 💰 for each person you invite.\n' +
                    '- **Messages**: Earn **5** 💰 for every 100 messages you send.\n' +
                    '- **Voice Chat**: Earn **5** 💰 for every hour you spend in a voice channel.\n' +
@@ -591,7 +591,7 @@ client.on('interactionCreate', async interaction => {
           },
           {
             name: '🎁 Giveaways',
-            value: 'Giveaways allow users to pay Sovereign Pounds to participate and win prizes!\n' +
+            value: 'Giveaways allow users to pay Lunar Pounds to participate and win prizes!\n' +
                    '- Entry costs are paid from your balance and added to the server pool\n' +
                    '- Winners receive the prize amount from the server pool\n' +
                    '- Only admins can create giveaways'
@@ -696,7 +696,7 @@ client.on('interactionCreate', async interaction => {
 
       const top10Users = allUsers.slice(0, 10);
       const embed = new EmbedBuilder()
-        .setTitle('🏆 Sovereign Pounds Leaderboard')
+        .setTitle('🏆 Lunar Pounds Leaderboard')
         .setColor('Gold');
 
       let description = '';
@@ -943,7 +943,7 @@ client.on('interactionCreate', async interaction => {
 
       const totalPrizeInput = new TextInputBuilder()
         .setCustomId('giveaway_total_prize')
-        .setLabel('Total Prize (Sovereign Pounds)')
+        .setLabel('Total Prize (Lunar Pounds)')
         .setPlaceholder('Enter the total amount to distribute...')
         .setValue(totalPrize.toString())
         .setStyle(TextInputStyle.Short)
@@ -951,7 +951,7 @@ client.on('interactionCreate', async interaction => {
 
       const entryCostInput = new TextInputBuilder()
         .setCustomId('giveaway_entry_cost')
-        .setLabel('Entry Cost (Sovereign Pounds)')
+        .setLabel('Entry Cost (Lunar Pounds)')
         .setPlaceholder('Enter the cost to participate...')
         .setValue(entryCost.toString())
         .setStyle(TextInputStyle.Short)
@@ -981,7 +981,7 @@ client.on('interactionCreate', async interaction => {
       const cost = parseShorthand(quantityString);
 
       if (isNaN(cost) || cost <= 0) {
-        return interaction.reply({ content: '⚠️ Please provide a valid quantity of Sovereign Pounds to spend.', flags: [MessageFlags.Ephemeral] });
+        return interaction.reply({ content: '⚠️ Please provide a valid quantity of Lunar Pounds to spend.', flags: [MessageFlags.Ephemeral] });
       }
 
       // Define how many resources you get for 10 HP
@@ -992,7 +992,7 @@ client.on('interactionCreate', async interaction => {
       const desiredResourceAmount = Math.floor((cost / pricePerPackage) * quantities[resource]);
 
       if (desiredResourceAmount < 1) {
-        return interaction.reply({ content: '⚠️ The amount of Sovereign Pounds is too small to buy at least 1 unit of this resource.', flags: [MessageFlags.Ephemeral] });
+        return interaction.reply({ content: '⚠️ The amount of Lunar Pounds is too small to buy at least 1 unit of this resource.', flags: [MessageFlags.Ephemeral] });
       }
 
       const confirmationEmbed = new EmbedBuilder()
@@ -1144,12 +1144,12 @@ client.on('interactionCreate', async interaction => {
 
     const { rows: userRows } = await db.query('SELECT balance FROM users WHERE id = $1', [interaction.user.id]);
       if ((userRows[0]?.balance || 0) < cost) {
-          return interaction.editReply({ content: `❌ Oops! You no longer have enough Sovereign Pounds.`, embeds: [], components: [] });
+          return interaction.editReply({ content: `❌ Oops! You no longer have enough Lunar Pounds.`, embeds: [], components: [] });
         }
       await db.query(`UPDATE users SET balance = balance - $1, ${resource} = ${resource} + $2 WHERE id = $3`, [cost, resourceAmount, interaction.user.id]);
       await db.query('UPDATE server_stats SET pool_balance = pool_balance + $1 WHERE id = $2', [cost, interaction.guildId]);
         await interaction.editReply({ content: `✅ Success! You spent **${cost.toLocaleString('en-US')}** 💰 and received **${resourceAmount.toLocaleString('en-US')} ${resource}**!`, embeds: [], components: [] });
-        logActivity('🛒 Shop Purchase', `<@${interaction.user.id}> bought **${resourceAmount.toLocaleString('en-US')} ${resource}** for **${cost.toLocaleString('en-US')}** Sovereign Pounds.`, 'Blue')
+        logActivity('🛒 Shop Purchase', `<@${interaction.user.id}> bought **${resourceAmount.toLocaleString('en-US')} ${resource}** for **${cost.toLocaleString('en-US')}** Lunar Pounds.`, 'Blue')
           .then(() => logPurchaseToSheet(interaction.user.username, resource, resourceAmount, cost));
     } else if (interaction.customId === 'cancel_buy') {
       await interaction.editReply({ content: 'Purchase canceled.', embeds: [], components: [] });
@@ -1234,7 +1234,7 @@ app.use((req, res, next) => {
 });
 
 app.get('/', (req, res) => {
-  res.send('Sovereign Pounds bot is alive!');
+  res.send('Lunar Pounds bot is alive!');
 });
 
 // API endpoint to get real-time Discord server stats
